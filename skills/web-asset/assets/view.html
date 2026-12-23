@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asset view</title>
+    <link rel="stylesheet" href="view.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./three/build/three.module.js",
+          "three/addons/": "./three/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="boot.js"></script>
+    <script type="module" src="view.js"></script>
+  </head>
+  <body>
+    <pre id="info">Loading</pre>
+    <div id="clips"></div>
+  </body>
+</html>

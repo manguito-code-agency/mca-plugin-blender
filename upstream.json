@@ -1,0 +1,103 @@
+{
+  "repository": "EL4CTEO/blender-skills",
+  "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14",
+  "license": "MIT",
+  "skills": [
+    {
+      "folder": "core",
+      "from": "skills/blender-core"
+    },
+    {
+      "folder": "asset-qa",
+      "from": "skills/blender-asset-qa"
+    },
+    {
+      "folder": "export-pipelines",
+      "from": "skills/blender-export-pipelines"
+    },
+    {
+      "folder": "game-optimization",
+      "from": "skills/blender-game-optimization"
+    },
+    {
+      "folder": "retopology-uv",
+      "from": "skills/blender-retopology-uv"
+    },
+    {
+      "folder": "texture-baking",
+      "from": "skills/blender-texture-baking"
+    },
+    {
+      "folder": "pbr-materials",
+      "from": "skills/blender-pbr-materials"
+    },
+    {
+      "folder": "animation",
+      "from": "skills/blender-animation"
+    }
+  ],
+  "files": {
+    "skills/core/SKILL.md": "e4e0b1a2f5a65da6f0668643ad5cc184261282f9df9c0c77aedf55fc487a60d8",
+    "skills/core/agents/openai.yaml": "3025678f5cd3e031e3c4b80ef4ca4e2416e849e3977fbf3a4a01e810ffce1dbe",
+    "skills/core/references/api-changes-5x.md": "8903912b6bda5e40e5c84debb422d907719b138f584910ae30c1fa1ad3910d5d",
+    "skills/core/references/bpy-patterns.md": "db076119575c59102a916e5cfa24e082fc271e043b6e45acbd505aaa311891ae",
+    "skills/core/references/workflows.md": "47a94e3b46a2a8e2652b4da956807837ad075acfda3245ed9013cda85b0d7027",
+    "skills/core/scripts/_bpyx.py": "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+    "skills/core/scripts/env_report.py": "56dd4bc57d19ccadebd08b78b441deb66c64347e6a2a8dce5d7c178b110175ea",
+    "skills/core/scripts/run_in_blender.py": "6f78a6a3e5ce57bee08ce928d38b4db31a9de4fa54c318505aa1195eb90e8de7",
+    "skills/core/scripts/skill_aliases.txt": "8eb684272aed2a1a77dd64d4f1fb06bab6eea1707ee60b0376f47c3c4447c7aa",
+    "skills/core/LICENSE": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+    "skills/asset-qa/SKILL.md": "9cb0a903481c70125296b768ece894d1d5970c678f5e022eadd65bd162aa03be",
+    "skills/asset-qa/agents/openai.yaml": "837f2e55d91f10055cf7704fac247527306aaa55d071d7da97f77b172892923a",
+    "skills/asset-qa/scripts/_bpyx.py": "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+    "skills/asset-qa/scripts/qa_check.py": "fa5302032db176530b5e685a896f6fabecd1b3af409dc6fa2ee32baa6b1b8614",
+    "skills/asset-qa/scripts/review_shots.py": "4abf32b5926fc78097d2a252afac55dcbfbe200eabd471b669dbfed957bde703",
+    "skills/asset-qa/LICENSE": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+    "skills/export-pipelines/SKILL.md": "a751f2aaba780bd79b1bcf91925f47a9bc8ebcd5d74bab6031b5dca641cec025",
+    "skills/export-pipelines/agents/openai.yaml": "bb3e5d7c01e17429f224b44c70f17df71dd0f42a7aff3175c74f8fd250c458eb",
+    "skills/export-pipelines/references/godot-web.md": "c9efd058d90279a62144efcbbdbec4ed4aa0b753759599e2ceabc67774e12132",
+    "skills/export-pipelines/references/roblox.md": "6f0f207c484d7f18cbfbd99f155699b93611a4270719051714f4432ec3bda675",
+    "skills/export-pipelines/references/unity.md": "6ed7fbaa57f6d8d0bdf87438bfc442bb536465b05459ffebf72b75dfa238d080",
+    "skills/export-pipelines/references/unreal.md": "426ee74fd6ea4b17bb995a2fe9e3a325a15680b2fd941aa3de618f1a4f56c5e9",
+    "skills/export-pipelines/references/verify-delivery.md": "a7ce665d311bc722b74c58157e74e185a64aa4059a31253d6515ad513dfe74a6",
+    "skills/export-pipelines/scripts/_bpyx.py": "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+    "skills/export-pipelines/scripts/check_export.py": "3ee1ed3e9a5bcfd20174944fb1c129276fc03b10dbf9039bf4ac805970800bb6",
+    "skills/export-pipelines/scripts/export_asset.py": "278e1181aae4cd121e1e0f16f2daae8a9402a577d8e719bb4455bb8c98df7fe2",
+    "skills/export-pipelines/LICENSE": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+    "skills/game-optimization/SKILL.md": "faaa3fa9beb40ec192d8578905163f86699e297d044a664f57faf527fdc1a225",
+    "skills/game-optimization/agents/openai.yaml": "6b476f75e7ccdd3c54fc3fc03d48b0b7502000a5294fbf1d90edfb800928e45d",
+    "skills/game-optimization/scripts/_bpyx.py": "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+    "skills/game-optimization/scripts/make_lods.py": "520e82f057a31c5abbf0c84168bed7478021747e437bcb16381f4044b38cf014",
+    "skills/game-optimization/scripts/mesh_stats.py": "bb44d55edc360d60ecc8f4ef3e0aa5d39cb75b26272f3983185aa07708e35419",
+    "skills/game-optimization/LICENSE": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+    "skills/retopology-uv/SKILL.md": "3c107eb9713e8d72ff9a38d38ad230f1a104126b3bedf49bc09405de2143bbd9",
+    "skills/retopology-uv/agents/openai.yaml": "931af19ad48ff3be7fad535bf26977eaaf13af42b8ac611723abe226604c7b74",
+    "skills/retopology-uv/scripts/_bpyx.py": "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+    "skills/retopology-uv/scripts/auto_retopo.py": "1690a3d9478111e45fe6b1d5f4453b893f82264ded8c95b46650cfc5a8f7d549",
+    "skills/retopology-uv/scripts/texel_density.py": "c979e80fad596ed946423a52ffaf0cd0fb12d89a274341743a6b1ffd68c967b7",
+    "skills/retopology-uv/scripts/uv_pack.py": "68850598fcae075696401e9ab78c469338d54e7b1f8ffc9fb81b2c634af7b909",
+    "skills/retopology-uv/LICENSE": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+    "skills/texture-baking/SKILL.md": "ce5ef7a5a9cbdf801f795283e477b9b4cacd0c838ca49b8c5b0bb7fd75b217d4",
+    "skills/texture-baking/agents/openai.yaml": "664aa9d4f406930eb2e877b1357d5d8afa94114add96274d13d8acb93ba9ccbb",
+    "skills/texture-baking/scripts/_bpyx.py": "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+    "skills/texture-baking/scripts/bake_maps.py": "20ebf117c95cc12dd6f2764e50bc408ca0c5e3eb2cd28866b5377589e64c7c35",
+    "skills/texture-baking/LICENSE": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+    "skills/pbr-materials/SKILL.md": "7f84775b4f4a39df35a912c76693dd9ea8aab755ff32738b104b7bc711e7a86d",
+    "skills/pbr-materials/agents/openai.yaml": "4d9fba6178334f4bede107bda0ea63c99d2d195a0c55f84148f04baf0d7eb15e",
+    "skills/pbr-materials/references/pbr-values.md": "d92f53568ea1525c84d68fc7077abfa9cc64a517ac9472fdc18b873784b84d40",
+    "skills/pbr-materials/references/surface-detail.md": "0ce95af2d96c355f4343d22d955acde6eedec27e58d93885e515ebc4c90bd6e3",
+    "skills/pbr-materials/references/trims-tiling-painting.md": "f5e17afe945dd3b489416ed9c1a7d2a0cd9e19b7f84920fcf0c9689275d0663f",
+    "skills/pbr-materials/scripts/_bpyx.py": "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+    "skills/pbr-materials/scripts/build_pbr_material.py": "b9e439dc9006a4acd0b8286cbc2ee1b93d796d4a02f42cce234ddd54568d9699",
+    "skills/pbr-materials/scripts/decal.py": "cef3e042747659c81a20c50d57cf6a5b6821e761ecd452bade8904639225951b",
+    "skills/pbr-materials/scripts/smart_material.py": "74f17397d641327d38007fd5309cee455c561200c4a70fefb4338ccd07b6ae4f",
+    "skills/pbr-materials/LICENSE": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+    "skills/animation/SKILL.md": "1db9d286127ee2f97432434dc3cd03ea2d5029c66c766316342e761fe91bb550",
+    "skills/animation/agents/openai.yaml": "5408c4c0b82fa2ad7f75e6c83b6e4e5080dfc919db61a09dec0bf5ec7b9e1083",
+    "skills/animation/scripts/_bpyx.py": "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+    "skills/animation/scripts/bake_action.py": "57568399d6d9d8bf95b27863a5a74cf4c2fda44e9faa37bdd176e346c4af32dc",
+    "skills/animation/scripts/loop_check.py": "2a062c5a78715d7988ffe80ea2451c531ac4377c300dcf0c4a65f61315832457",
+    "skills/animation/scripts/retarget.py": "603133e92c7c233069b5ca7d7e067dbd66452cef37d692d287486ca13f14c4f3",
+    "skills/animation/LICENSE": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+  }
+}

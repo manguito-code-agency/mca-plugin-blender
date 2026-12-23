@@ -1,0 +1,29 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #20242a;
+  color: #f2f2f2;
+  font: 13px/1.4 monospace;
+}
+
+#info,
+#clips {
+  position: fixed;
+  left: 12px;
+  margin: 0;
+}
+
+#info {
+  top: 12px;
+}
+
+#clips {
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  padding: 6px 10px;
+}

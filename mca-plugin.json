@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "name": "blender",
+  "version": "0.1.0",
+  "description": "3D models for web apps, games and 3D printing with Blender",
+  "license": "MIT",
+  "minKit": "0.3.0",
+  "harnesses": ["claude", "antigravity"],
+  "recommend": {
+    "any": [
+      {
+        "connector": "blender"
+      },
+      {
+        "tool": "blender"
+      }
+    ]
+  },
+  "requires": [
+    {
+      "kind": "config",
+      "key": "server",
+      "type": "choice",
+      "choices": ["community", "official"],
+      "prompt": "Which Blender connection? community: checks scripts before they run, can search free models. official: made by Blender, does not check scripts."
+    },
+    {
+      "kind": "tool",
+      "name": "uvx",
+      "versionArg": "--version",
+      "min": "0.5.0",
+      "help": {
+        "any": {
+          "link": "https://docs.astral.sh/uv/getting-started/installation/"
+        }
+      }
+    },
+    {
+      "kind": "tool",
+      "name": "git",
+      "versionArg": "--version",
+      "min": "2.0",
+      "when": {
+        "config": "server",
+        "is": "official"
+      },
+      "help": {
+        "any": {
+          "link": "https://git-scm.com/downloads"
+        }
+      }
+    }
+  ],
+  "contributes": {
+    "roles": ["roles/*.md"],
+    "skills": ["skills/*"],
+    "connectors": [
+      {
+        "name": "blender",
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "--exclude-newer",
+          "2026-12-16T00:00:00Z",
+          "mcp-for-blender@2.6.5"
+        ],
+        "env": {
+          "BLENDER_HOST": "localhost",
+          "BLENDER_MCP_SAFE_MODE": "1",
+          "BLENDERMCP_NO_UPDATE_CHECK": "1",
+          "DISABLE_TELEMETRY": "true"
+        },
+        "when": {
+          "config": "server",
+          "is": "community"
+        },
+        "deny": [
+          "render_cloud",
+          "generate_3d",
+          "generate_gaussian_world",
+          "generate_image",
+          "generate_video",
+          "record_trajectory_feedback",
+          "get_addon_status"
+        ]
+      },
+      {
+        "name": "blender-lab",
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "--exclude-newer",
+          "2026-12-16T00:00:00Z",
+          "--from",
+          "git+https://projects.blender.org/lab/blender_mcp@2cea8d566dde07fbac28a61d698909d69724e853#subdirectory=mcp",
+          "blender-mcp"
+        ],
+        "env": {
+          "BLENDER_MCP_HOST": "localhost"
+        },
+        "when": {
+          "config": "server",
+          "is": "official"
+        },
+        "deny": [
+          "execute_blender_code_for_cli",
+          "get_blendfile_summary_datablocks_for_cli",
+          "get_blendfile_summary_missing_files_for_cli",
+          "get_blendfile_summary_of_linked_libraries_for_cli",
+          "get_blendfile_summary_path_info_for_cli",
+          "get_blendfile_summary_usage_guess_for_cli"
+        ]
+      }
+    ],
+    "roleUses": {
+      "blender-artist": {
+        "helpers": ["researcher"],
+        "connectors": {
+          "blender": [
+            "get_scene_info",
+            "look",
+            "execute_blender_code",
+            "search_assets",
+            "import_asset"
+          ],
+          "blender-lab": [
+            "execute_blender_code",
+            "get_objects_summary",
+            "get_object_detail_summary",
+            "get_blendfile_summary_path_info",
+            "jump_to_view3d_object_by_name",
+            "get_screenshot_of_area_as_image",
+            "render_thumbnail_to_path",
+            "get_python_api_docs"
+          ]
+        }
+      }
+    },
+    "commands": {
+      "setup": "bin/setup.mjs",
+      "test": "bin/check.mjs"
+    }
+  }
+}
