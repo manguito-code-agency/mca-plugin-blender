@@ -1,3 +1,8 @@
+<picture>
+  <source media="(max-width: 767px)" srcset="docs/banner-phone.webp">
+  <img src="docs/banner.webp" width="100%" alt="mca-plugin-blender. 3D models for web apps, games and 3D printing, made with Blender.">
+</picture>
+
 # mca-plugin-blender
 
 A plugin for [manguito-code-agency](https://github.com/manguito-code-agency/manguito-code-agency). It connects Blender and adds one role, `blender-artist`, that takes a 3D asset from an idea to a measured file for a web page or game, and also prepares parts for 3D printing.
