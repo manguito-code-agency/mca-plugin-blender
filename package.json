@@ -1,6 +1,6 @@
 {
   "name": "mca-plugin-blender",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "3D models for web apps, games and 3D printing with Blender",
   "type": "module",
