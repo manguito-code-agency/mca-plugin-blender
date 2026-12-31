@@ -25,6 +25,14 @@ for (const [server, pin] of Object.entries(SERVERS)) {
   });
 }
 
+test("setup starts by itself and the usual connection is marked", () => {
+  const [config] = manifest.requires;
+  assert.equal(manifest.afterInstall, "setup");
+  assert.equal(manifest.minKit, "0.3.8");
+  assert.equal(config.default, "community");
+  assert.deepEqual(Object.keys(config.labels), config.choices);
+});
+
 test("no connector fetches the community package by its old name", () => {
   for (const { args } of connectors) {
     assert.ok(!args.some((arg) => /^blender-mcp@/.test(arg)));

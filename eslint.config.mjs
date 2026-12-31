@@ -13,6 +13,7 @@ const nodeGlobals = readonly([
   "fetch",
   "Response",
   "AbortSignal",
+  "AbortController",
 ]);
 
 export default [

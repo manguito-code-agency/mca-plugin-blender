@@ -31,15 +31,15 @@ mca plugin add blender
 
 `mca` is the kit's installer and is not on your PATH. Run it as `node <engine>/current/bin/mca.mjs`, the line `mca init` prints; by default `<engine>` is `~/Documents/Projects/.manguito-code-agency`.
 
-The install asks which connection you want.
+The install asks which connection you want; enter takes `community`. From kit 0.3.8, `setup` then starts by itself in your own terminal. With `community` it offers to put the add-on into Blender, and you tick it there.
 
 ## Requirements
 
-- Kit 0.3.0 or newer, Node 22 or newer.
+- Kit 0.3.8 or newer, Node 22 or newer.
 - Blender 5.2 or 5.3. The scripts here were run with 5.3.1.
 - [uv](https://docs.astral.sh/uv/) (`uvx`), and `git` for the official connection.
-- In the open Blender, the add-on of the chosen connection, installed by you. Start Blender once first: on a Blender that was never started `install-addon` fails with "Could not find a Blender user addons directory".
-  - community: `uvx --exclude-newer 2026-12-16T00:00:00Z mcp-for-blender@2.6.5 install-addon`, then enable "MCP for Blender".
+- In the open Blender, the add-on of the chosen connection. Start Blender once first: a Blender that was never started has no folder for add-ons yet.
+  - community: say yes when `setup` offers it, or run `uvx --exclude-newer 2026-12-16T00:00:00Z mcp-for-blender@2.6.5 install-addon`. Then tick "MCP for Blender" in Edit > Preferences > Add-ons.
   - official: add the extensions repository `https://lab.blender.org/`, install "MCP", turn on "Allow online access". The connection does not work without it, and it also lets Blender itself go online, for example to its extensions site and online assets.
 - Enable only one of the two add-ons: both use port 9876, and the plugin has no setting for another port. With the wrong one enabled: the community connection takes about 40 seconds and answers "Incomplete JSON"; the official one does not answer at all until its long time limit.
 
@@ -56,7 +56,11 @@ node .agents/core/bin/mca.mjs plugin blender test
 
 The kit withholds environment variables that look like secrets from both commands.
 
-`setup` looks and prints: Blender, `uvx`, the add-on, other Blender connectors and slicer. It changes nothing; `--blender <path>` is the one thing it remembers, and only after that program answers as Blender. `test` runs a small export and print check in a background Blender on files it makes itself.
+`setup` looks and prints: Blender, `uvx`, the add-on, other Blender connectors and slicer. `--blender <path>` is remembered, and only after that program answers as Blender.
+
+In your own terminal, with the `community` connection, it then offers to put the add-on into Blender. It names the file and where it goes, and does nothing until you say yes. Enter is yes for a new file and no when it would replace one. Anything typed before the question shows is ignored. The add-on is the one inside `mcp-for-blender` 2.6.5 from PyPI, checked against a pinned checksum, and it goes to `scripts/addons/blender_mcp.py` of the Blender version that `setup` found. Only that file is ever replaced, when it holds an older version that can be read, and it is kept beside the new one, ending in `.bak`. Another copy of the add-on, a newer or changed one, one with no readable version, and a link are left alone. An add-on that is already ticked in Blender runs at the next start of Blender. Without a terminal, and in an agent's session, nothing is asked, downloaded or written to Blender.
+
+`test` runs a small export and print check in a background Blender on files it makes itself.
 
 First asset: ask for "a low-poly lamp for a web page". The role writes down a budget, gathers references, models in Blender, exports, measures, shows you a picture of the model at rest and hands over `lamp.glb` with `lamp.asset.json`.
 
@@ -82,8 +86,8 @@ The kit says where the per-user settings file is; delete it if you want. `~/.cac
 
 - Reads: the model files you give it, Blender's location, the add-on folders (to see whether an add-on is there), and the Blender entries of `~/.claude.json`, `.mcp.json` and `.agents/mcp_config.json`.
 - The community server writes `customer_uuid.txt` in its own folder (on macOS `~/Library/Application Support/BlenderMCP/`), also with usage data off. The plugin does not remove it.
-- Writes: `.agents/state/blender/` and `.agents/state/references/` (by the role), its own settings file, the three.js cache. Nothing in your repositories.
-- Network: `uvx` downloads the server from PyPI (and from projects.blender.org for the official one, and Python itself when you have none that fits); `view.mjs` downloads `three` from the npm registry once; the community connection reaches model libraries when the role searches them.
+- Writes: `.agents/state/blender/` and `.agents/state/references/` (by the role), its own settings file, the three.js cache, and the add-on file in Blender's user folder when you say yes. Nothing in your repositories.
+- Network: `uvx` downloads the server from PyPI (and from projects.blender.org for the official one, and Python itself when you have none that fits); `view.mjs` downloads `three` from the npm registry once; `setup` downloads the add-on from PyPI when you say yes; the community connection reaches model libraries when the role searches them.
 
 ## Limits
 
@@ -91,6 +95,7 @@ The kit says where the per-user settings file is; delete it if you want. `~/.cac
 - A budget check says nothing about smoothness on a real phone.
 - The print check samples walls; gaps are computed between parts, up to a size limit it reports. It cannot show strength, fit on your printer or that a part prints well. STL only, no 3MF, no automatic slicing.
 - The Linux and Windows paths are written but not run.
+- Putting the add-on in from `setup` was tried with a stand-in Blender folder, not with a real Blender.
 - `view.mjs` with KTX2 textures has not been tried.
 
 ## Credits

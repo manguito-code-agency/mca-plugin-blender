@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "description": "3D models for web apps, games and 3D printing with Blender",
   "license": "MIT",
-  "minKit": "0.3.0",
+  "minKit": "0.3.8",
+  "afterInstall": "setup",
   "harnesses": ["claude", "antigravity"],
   "recommend": {
     "any": [
@@ -22,7 +23,12 @@
       "key": "server",
       "type": "choice",
       "choices": ["community", "official"],
-      "prompt": "Which Blender connection? community: checks scripts before they run, can search free models. official: made by Blender, does not check scripts."
+      "prompt": "Which Blender connection?",
+      "labels": {
+        "community": "Community project: checks scripts first, finds free models",
+        "official": "Made by Blender: does not check scripts"
+      },
+      "default": "community"
     },
     {
       "kind": "tool",

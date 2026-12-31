@@ -1,32 +1,35 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { statSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import {
+  offerAddon,
+  older,
+  planAddon,
+  readText,
+  userFolder,
+} from "../lib/addon.mjs";
+import { terminalAsk } from "../lib/ask.mjs";
+import {
   blenderEnv,
   findBlender,
   findProgram,
+  list,
   rememberBlender,
+  Stopped,
 } from "../lib/blender.mjs";
 import { context, readSettings } from "../lib/kit.mjs";
-import { COMMUNITY_ADDON, SERVERS } from "../lib/pins.mjs";
+import { COMMUNITY_ADDON, INSTALL_ADDON, SERVERS } from "../lib/pins.mjs";
 import { run as runProgram } from "../lib/spawn.mjs";
 import { clean } from "../lib/text.mjs";
 
 const ADDON_NAMES = { community: "MCP for Blender", official: "MCP" };
 const MAX_JSON = 16 * 1024 * 1024;
+const ANY_VERSION = /(\d+\.\d+(?:\.\d+)?)/;
+const BLENDER_VERSION = /^Blender (\d+\.\d+(?:\.\d+)?)/m;
 const SLICERS = ["OrcaSlicer", "PrusaSlicer", "BambuStudio", "UltiMaker Cura"];
 const SLICER_PROGRAMS = ["orca-slicer", "prusa-slicer", "cura"];
-const INSTALL_ADDON = `uvx ${SERVERS.community.args.join(" ")} install-addon`;
-
-function list(folder) {
-  try {
-    return readdirSync(folder);
-  } catch {
-    return [];
-  }
-}
 
 function unreadable(path) {
   try {
@@ -34,17 +37,6 @@ function unreadable(path) {
     return stat.size > MAX_JSON || !JSON.parse(readFileSync(path, "utf8"));
   } catch (error) {
     return error.code !== "ENOENT";
-  }
-}
-
-function readText(path) {
-  try {
-    const stat = statSync(path);
-    return stat.isFile() && stat.size <= MAX_JSON
-      ? readFileSync(path, "utf8")
-      : "";
-  } catch {
-    return "";
   }
 }
 
@@ -57,25 +49,11 @@ function readObject(path) {
   }
 }
 
-function userFolder({ home, env, platform }) {
-  if (platform === "darwin") {
-    return join(home, "Library", "Application Support", "Blender");
-  }
-  if (platform === "win32") {
-    return join(
-      env.APPDATA || join(home, "AppData", "Roaming"),
-      "Blender Foundation",
-      "Blender",
-    );
-  }
-  return join(home, ".config", "blender");
-}
-
 function communityAddon(folder) {
   return list(folder)
     .map((name) => (name.endsWith(".py") ? name : join(name, "__init__.py")))
     .map((file) => readText(join(folder, file)))
-    .find((text) => text.includes('"MCP for Blender"'));
+    .find((text) => /"(?:MCP for Blender|Blender MCP)"/.test(text));
 }
 
 function officialAddon(folder) {
@@ -109,13 +87,9 @@ export function addons(where) {
   return Object.fromEntries(entries);
 }
 
-function older(version, wanted) {
-  const at = wanted.findIndex((part, index) => version[index] !== part);
-  return at !== -1 && (version[at] ?? 0) < wanted[at];
-}
-
-function addonLines(server, installed) {
+function addonLines(server, installed, offered) {
   if (installed.length === 0) {
+    if (offered) return ["Add-on for this connection: not found"];
     return [
       "Add-on for this connection: not found",
       server === "community"
@@ -132,7 +106,7 @@ function addonLines(server, installed) {
     installed.some(({ version }) => version && older(version, COMMUNITY_ADDON));
   return [
     `Add-on for this connection: found for ${shown.join(", ")}`,
-    ...(behind
+    ...(behind && !offered
       ? [
           `  ! Older than the server's ${COMMUNITY_ADDON.join(".")}. Update it yourself: ${INSTALL_ADDON}`,
         ]
@@ -215,7 +189,7 @@ function advice(found, server) {
   ];
 }
 
-async function version(program, where, run) {
+async function version(program, where, run, pattern = ANY_VERSION) {
   const scratch = tmpdir();
   const result = await run(program, ["--version"], {
     cwd: scratch,
@@ -223,15 +197,13 @@ async function version(program, where, run) {
     timeoutMs: 30000,
     platform: where.platform,
   });
-  const found = /\d+\.\d+(\.\d+)?/.exec(result.output);
-  return result.code === 0 && found ? found[0] : "version unknown";
+  if (result.signal) throw new Stopped();
+  const found = pattern.exec(result.output);
+  return result.code === 0 && found ? found[1] : "version unknown";
 }
 
-async function programLine(label, program, where, run) {
-  return program
-    ? `${label}: ${clean(program)} (${await version(program, where, run)})`
-    : `${label}: not found`;
-}
+const programLine = (label, program, found) =>
+  program ? `${label}: ${clean(program)} (${found})` : `${label}: not found`;
 
 function chosenServer(where, found) {
   const compiled = Object.keys(SERVERS).find((server) =>
@@ -245,7 +217,10 @@ function chosenServer(where, found) {
   return compiled ?? (Object.hasOwn(SERVERS, saved ?? "") ? saved : null);
 }
 
-export async function setup(where, { run = runProgram, blender } = {}) {
+export async function setup(
+  where,
+  { run = runProgram, blender, ask, pin } = {},
+) {
   const found = connectors(where);
   const chosen = chosenServer(where, found);
   const server = chosen ?? "community";
@@ -258,12 +233,16 @@ export async function setup(where, { run = runProgram, blender } = {}) {
     blender === undefined
       ? findBlender(where)
       : await rememberBlender(where, blender, run);
-  lines.push(await programLine("Blender", program, where, run));
+  const release = program
+    ? await version(program, where, run, BLENDER_VERSION)
+    : null;
+  lines.push(programLine("Blender", program, release));
   if (!program) lines.push("  Run setup again with --blender <path>.");
   const tools = server === "official" ? ["uvx", "git"] : ["uvx"];
   for (const tool of tools) {
     const path = findProgram(tool, where);
-    lines.push(await programLine(tool, path, where, run));
+    const printed = path ? await version(path, where, run) : null;
+    lines.push(programLine(tool, path, printed));
     if (!path) {
       lines.push(
         `  Add ${tool} to the PATH of the app that starts your agent.`,
@@ -278,7 +257,11 @@ export async function setup(where, { run = runProgram, blender } = {}) {
       `!! In Blender, Preferences > Add-ons: turn off "${ADDON_NAMES[server === "community" ? "official" : "community"]}", keep "${ADDON_NAMES[server]}".`,
     );
   }
-  lines.push(...addonLines(server, installed[server]));
+  const addon =
+    ask && chosen === "community" ? planAddon(where, release, pin) : null;
+  lines.push(
+    ...addonLines(server, installed[server], addon?.state === "offer"),
+  );
   if (unreadable(join(where.home, ".claude.json"))) {
     lines.push("~/.claude.json could not be read: connectors may be missing.");
   }
@@ -301,7 +284,7 @@ export async function setup(where, { run = runProgram, blender } = {}) {
     ...SLICER_PROGRAMS.filter((name) => findProgram(name, where)),
   ];
   lines.push(`Slicer: ${slicers.join(", ") || "none found"}`);
-  return lines;
+  return { lines, addon };
 }
 
 export async function main(argv, where = context(), out = console.log, deps) {
@@ -310,14 +293,18 @@ export async function main(argv, where = context(), out = console.log, deps) {
       args: argv,
       options: { blender: { type: "string" } },
     });
-    for (const line of await setup(where, { ...deps, ...values })) out(line);
-    return 0;
+    out("Blender setup");
+    const { lines, addon } = await setup(where, { ...deps, ...values });
+    for (const line of lines) out(line);
+    return addon ? await offerAddon(addon, { ...deps, out }) : 0;
   } catch (error) {
     out(clean(error.message, 500));
-    return 1;
+    return error instanceof Stopped ? 130 : 1;
   }
 }
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? "")).href) {
-  process.exitCode = await main(process.argv.slice(2));
+  process.exitCode = await main(process.argv.slice(2), undefined, undefined, {
+    ask: terminalAsk(),
+  });
 }

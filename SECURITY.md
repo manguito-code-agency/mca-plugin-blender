@@ -29,6 +29,7 @@ Eight skills and their Python scripts were written by someone else. They were re
 ## Downloads
 
 - Both servers are pinned (a version or a commit) and their dependencies are frozen at a date. A pinned package can still contain anything: you trust its authors.
+- `setup` can put the community add-on into Blender, only in your own terminal (not in an agent's session) and only after a yes. It downloads one pinned package from PyPI, checks the package and the add-on file against recorded SHA-256 sums, and writes that one file into Blender's user add-ons folder. It replaces only that file, when it holds an older version you can read, and keeps it beside the new one. The add-on then runs inside Blender with your rights once you tick it there. One that is already ticked, for example when an older one is replaced, runs at the next start of Blender.
 - `three` is fetched at one version and checked against its hash when downloaded (not when you pass `--project`).
 - Models from outside are data; their licence is recorded before import.
 
